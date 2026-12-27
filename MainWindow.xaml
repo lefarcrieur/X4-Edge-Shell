@@ -1,0 +1,71 @@
+<Window x:Class="X4EdgeShell.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="X4 Edge Shell"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowActivated="False"
+        AllowsTransparency="False"
+        Background="Black"
+        WindowState="Normal"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+
+  <!-- Deux lignes : le cockpit occupe tout l'espace disponible, et une bande
+       fixe en bas porte le rappel des raccourcis. Le WebView2 ne recouvre pas
+       cette bande, puisqu'elle est a cote et non par-dessus. -->
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <wv2:WebView2 x:Name="Cockpit" Grid.Row="0" />
+
+    <!-- Bande des raccourcis, en bas, sur toute la largeur -->
+    <Border Grid.Row="1" Background="#FF0B0F12" BorderBrush="#FF1D3247" BorderThickness="0,1,0,0">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6">
+
+        <TextBlock Text="Ctrl+Maj+Q" FontFamily="Consolas" FontSize="12"
+                   Foreground="#FF4FD1C5" VerticalAlignment="Center" />
+        <TextBlock Text="fermer" FontSize="12" Foreground="#FF8A9BA8"
+                   Margin="6,0,22,0" VerticalAlignment="Center" />
+
+        <TextBlock Text="Ctrl+Maj+H" FontFamily="Consolas" FontSize="12"
+                   Foreground="#FF4FD1C5" VerticalAlignment="Center" />
+        <TextBlock Text="masquer" FontSize="12" Foreground="#FF8A9BA8"
+                   Margin="6,0,22,0" VerticalAlignment="Center" />
+
+        <TextBlock Text="Ctrl+Maj+R" FontFamily="Consolas" FontSize="12"
+                   Foreground="#FF4FD1C5" VerticalAlignment="Center" />
+        <TextBlock Text="recharger" FontSize="12" Foreground="#FF8A9BA8"
+                   Margin="6,0,22,0" VerticalAlignment="Center" />
+
+        <TextBlock Text="Ctrl+Maj+F" FontFamily="Consolas" FontSize="12"
+                   Foreground="#FF4FD1C5" VerticalAlignment="Center" />
+        <TextBlock Text="plein écran" FontSize="12" Foreground="#FF8A9BA8"
+                   Margin="6,0,0,0" VerticalAlignment="Center" />
+      </StackPanel>
+    </Border>
+
+    <!-- Voile de chargement, retire une fois le cockpit pret. -->
+    <Border x:Name="Splash" Grid.Row="0" Background="#0B0F12">
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock x:Name="SplashTitle"
+                   Text="X4 EDGE SHELL"
+                   Foreground="#4FD1C5"
+                   FontSize="28"
+                   FontWeight="SemiBold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,10" />
+        <TextBlock x:Name="SplashText"
+                   Text="Connexion au serveur du cockpit..."
+                   Foreground="#8A9BA8"
+                   FontSize="15"
+                   HorizontalAlignment="Center" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
